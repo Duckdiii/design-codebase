@@ -1,6 +1,6 @@
 {
   "name": "design-codebase",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design a new codebase, or assess an existing one and plan how to grow it, with enforced architecture rules.",
   "author": {
     "name": "Duckdiii"
