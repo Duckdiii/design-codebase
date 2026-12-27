@@ -1,7 +1,22 @@
 # design-codebase
 
-Skill giúp AI coding agent thiết kế codebase Java/Spring Boot, hoặc đánh giá codebase
-có sẵn và đề xuất hướng mở rộng, rồi khóa thiết kế bằng ArchUnit test.
+> Thiết kế và đánh giá codebase Java/Spring Boot cho AI coding agent, với luật kiến trúc được kiểm tra bằng test.
+
+## Giới thiệu
+
+AI coding agent thường viết tiếp theo những gì đã có trong codebase. Nền móng gọn gàng
+thì code sau dễ đi đúng hướng; nền móng lộn xộn thì sự lộn xộn dễ bị nhân lên.
+
+`design-codebase` là một skill giúp làm đúng phần nền đó:
+
+- **Dự án mới:** hỏi yêu cầu, đề xuất module, chờ bạn duyệt, dựng khung và một feature mẫu.
+- **Dự án đã có:** đo và đọc code, chỉ ra vấn đề kèm bằng chứng, đề xuất lộ trình mở rộng.
+- **Giữ thiết kế:** ghi vào `architecture.yml` và kiểm tra bằng ArchUnit.
+
+Nguyên tắc: thiết kế đơn giản nhất đủ đáp ứng yêu cầu, nhận xét phải có bằng chứng,
+và người quyết định là bạn.
+
+Phạm vi hiện tại: Java 17+, Spring Boot, modular monolith.
 
 ## Hai chế độ
 
