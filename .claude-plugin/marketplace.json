@@ -1,0 +1,11 @@
+{
+  "name": "design-codebase",
+  "owner": { "name": "Duckdiii" },
+  "plugins": [
+    {
+      "name": "design-codebase",
+      "source": "./",
+      "description": "Design or assess a Java/Spring Boot codebase with enforced architecture rules."
+    }
+  ]
+}
