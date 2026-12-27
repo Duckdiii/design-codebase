@@ -10,7 +10,9 @@ Detected by `pom.xml` or `build.gradle`. Java 17+. Rules are enforced with ArchU
 - **Enforce:** copy `assets/java/ArchitectureTest.java` into
   `src/test/java/<basePackage>/`, set the package, `BASE` and `ALLOWED` from the
   YAML, and add `com.tngtech.archunit:archunit-junit5` (test scope, current
-  version). The test holds a copy of the YAML: change both together.
+  version). The test also needs JUnit 5: Spring Boot projects get it from
+  `spring-boot-starter-test`; otherwise add `org.junit.jupiter:junit-jupiter`.
+  The test holds a copy of the YAML: change both together.
 - **Existing violations:** set `FREEZE = true` and add
   `src/test/resources/archunit.properties`:
 
