@@ -20,8 +20,8 @@ và người quyết định là bạn.
 
 | Stack | Công cụ kiểm tra | Tình trạng |
 |---|---|---|
-| TypeScript / JavaScript | dependency-cruiser | Template đã chạy thử trên dự án mẫu nhỏ |
-| Java / Spring Boot | ArchUnit | **Template chưa được biên dịch hay chạy** |
+| TypeScript / JavaScript | dependency-cruiser | Template được kiểm tra tự động trên dự án mẫu (`tests/`) |
+| Java / Spring Boot | ArchUnit | Template được kiểm tra tự động trên dự án mẫu (`tests/`) |
 | Stack khác | Tùy ngôn ngữ | Thiết kế và đánh giá được, chưa có template |
 
 ## Hai chế độ
