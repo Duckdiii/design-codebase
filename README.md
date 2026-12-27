@@ -1,6 +1,6 @@
 # design-codebase
 
-> Thiết kế và đánh giá codebase Java/Spring Boot cho AI coding agent, với luật kiến trúc được kiểm tra bằng test.
+> Thiết kế và đánh giá codebase cho AI coding agent, với luật kiến trúc được kiểm tra bằng test.
 
 ## Giới thiệu
 
@@ -16,7 +16,13 @@ thì code sau dễ đi đúng hướng; nền móng lộn xộn thì sự lộn 
 Nguyên tắc: thiết kế đơn giản nhất đủ đáp ứng yêu cầu, nhận xét phải có bằng chứng,
 và người quyết định là bạn.
 
-Phạm vi hiện tại: Java 17+, Spring Boot, modular monolith.
+## Stack hỗ trợ
+
+| Stack | Công cụ kiểm tra | Tình trạng |
+|---|---|---|
+| TypeScript / JavaScript | dependency-cruiser | Template đã chạy thử trên dự án mẫu nhỏ |
+| Java / Spring Boot | ArchUnit | **Template chưa được biên dịch hay chạy** |
+| Stack khác | Tùy ngôn ngữ | Thiết kế và đánh giá được, chưa có template |
 
 ## Hai chế độ
 
@@ -34,17 +40,17 @@ Sau đó yêu cầu, ví dụ: "Đánh giá codebase này để mở rộng thê
 
 Agent khác đọc được định dạng skill có thể dùng thư mục `skills/design-codebase/`.
 
-## Trạng thái (0.1.0)
+## Khóa luật
 
-Đã có: skill cho hai chế độ và template `ArchitectureTest.java`.
+Skill chỉ là lời hướng dẫn. Để AI không nới luật:
 
-Chưa có:
+1. Dùng mẫu trong `skills/design-codebase/assets/ci/` (workflow CI chạy bằng luật của
+   nhánh chính, và `CODEOWNERS`).
+2. Bảo vệ nhánh chính, bắt buộc check này và yêu cầu code owner duyệt.
 
-- **Chưa chạy thử `ArchitectureTest.java`** (chưa biên dịch, chưa test với ArchUnit).
-- Thư viện đọc trực tiếp `architecture.yml` (hiện test giữ một bản sao).
+## Chưa có
+
+- Workflow CI mẫu cho Java (mới có cho TypeScript).
 - Hook tự chạy kiểm tra sau khi AI sửa file.
-- Workflow CI mẫu.
-- Đánh giá xem skill có làm codebase tốt hơn thật không.
-
-Skill chỉ là lời hướng dẫn. Muốn luật không bị AI nới, cần bắt buộc test trong CI,
-bảo vệ nhánh chính và yêu cầu người duyệt khi đổi file luật.
+- Ví dụ báo cáo đánh giá.
+- Đo xem skill có làm codebase tốt hơn thật không.

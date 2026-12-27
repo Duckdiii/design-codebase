@@ -1,0 +1,12 @@
+# Copy to .github/CODEOWNERS, replace @OWNER, and require code owner review on main.
+/.github/                                 @OWNER
+/architecture.yml                         @OWNER
+/.dependency-cruiser.cjs                  @OWNER
+/.dependency-cruiser-known-violations.json @OWNER
+/package.json                             @OWNER
+/package-lock.json                        @OWNER
+# Java projects
+/src/test/java/**/ArchitectureTest.java   @OWNER
+/src/test/resources/archunit*             @OWNER
+/pom.xml                                  @OWNER
+/build.gradle                             @OWNER

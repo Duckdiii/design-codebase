@@ -1,21 +1,16 @@
 ---
 name: design-codebase
-description: Use when starting a Java/Spring Boot codebase that AI agents will build on, or when assessing an existing one before growing it - module design, maintainability and scaling review, refactoring roadmap, and architecture rules enforced by tests.
+description: Use when starting a codebase that AI agents will build on, or when assessing an existing one before growing it - module design, maintainability and scaling review, refactoring roadmap, and enforced architecture rules. Any language; tested templates vary by stack.
 ---
 
 # Design codebase
 
 AI agents copy the code that is already there. This skill gets the structure right
-first, then turns it into tests so it stays that way.
+first, then turns it into checks so it stays that way.
 
 Reply in the user's language.
 
-## Scope
-
-Java 17+ and Spring Boot, built as a modular monolith. For any other stack, say so
-and offer advice only, without claiming the rules below apply.
-
-## Pick a mode
+## 1. Pick a mode
 
 | Situation | Mode | Follow |
 |---|---|---|
@@ -24,8 +19,15 @@ and offer advice only, without claiming the rules below apply.
 
 If unsure, look at the repository before asking.
 
-Both modes write `architecture.yml` (`references/architecture-yml.md`) and an
-ArchUnit test built from `assets/ArchitectureTest.java`.
+## 2. Pick the stack file
+
+| Repository has | Read only |
+|---|---|
+| `pom.xml`, `build.gradle` | `references/stacks/java-spring.md` |
+| `package.json` | `references/stacks/typescript.md` |
+| anything else | `references/stacks/generic.md` |
+
+A repository may hold several stacks (backend and frontend). Treat each separately.
 
 ## Rules for both modes
 
@@ -42,15 +44,27 @@ ArchUnit test built from `assets/ArchitectureTest.java`.
 5. **Do not promise scale.** Reading code cannot show how much load a system
    takes. Say what a load test would have to measure.
 
+## Proof step
+
+A rule counts only after you have seen it fail:
+
+1. Run the check: it passes (or reports only baseline violations).
+2. Add one forbidden import on purpose.
+3. Run it again: it fails and names that import.
+4. Remove the import and run it once more.
+
+Report the commands and results. If you could not do this, say the rules are not
+verified.
+
 ## The architecture contract
 
-Once the user approves `architecture.yml` and the test:
+Once the user approves `architecture.yml` and the check:
 
-- Never edit `architecture.yml`, the architecture test, `archunit.properties` or
-  the frozen violation store to make a build pass. Fix the code instead.
+- Never edit `architecture.yml`, the rule files or the baseline to make a build
+  pass. Fix the code instead.
 - If a rule is wrong for a new requirement, stop. Explain the conflict, propose
   the change and a short decision record in `docs/adr/`, and wait for the user.
 
-These are instructions, not a lock. To protect the rules for real, tell the user to
-require the test in CI, protect the main branch, and require their own review for
-changes to those files (for example with `CODEOWNERS`).
+These are instructions, not a lock. To protect the rules, offer the files in
+`assets/ci/` and tell the user to require the check and code owner review on the
+main branch.

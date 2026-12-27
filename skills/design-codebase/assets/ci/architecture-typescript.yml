@@ -1,0 +1,36 @@
+# Copy to .github/workflows/architecture.yml. Make this check required on the main branch.
+name: architecture
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      # Judge the PR with the rules from the base branch, not the ones it brings.
+      - name: Use the base branch rules
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          git checkout "origin/$BASE" -- architecture.yml .dependency-cruiser.cjs
+          rm -f .dependency-cruiser-known-violations.json
+          if git cat-file -e "origin/$BASE:.dependency-cruiser-known-violations.json" 2>/dev/null; then
+            git checkout "origin/$BASE" -- .dependency-cruiser-known-violations.json
+          fi
+      # Change src if architecture.yml uses another root.
+      - name: Check the architecture
+        run: |
+          if [ -f .dependency-cruiser-known-violations.json ]; then
+            npx --no-install depcruise src --ignore-known
+          else
+            npx --no-install depcruise src
+          fi

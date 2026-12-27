@@ -1,8 +1,15 @@
 {
   "name": "design-codebase",
-  "version": "0.1.0",
-  "description": "Design a new Java/Spring Boot codebase, or assess an existing one and plan how to grow it, with architecture rules enforced by tests.",
-  "author": { "name": "Duckdiii" },
+  "version": "0.2.0",
+  "description": "Design a new codebase, or assess an existing one and plan how to grow it, with enforced architecture rules.",
+  "author": {
+    "name": "Duckdiii"
+  },
   "repository": "https://github.com/Duckdiii/design-codebase",
-  "keywords": ["architecture", "spring-boot", "archunit", "modular-monolith"]
+  "keywords": [
+    "architecture",
+    "archunit",
+    "dependency-cruiser",
+    "modular-monolith"
+  ]
 }
